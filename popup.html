@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>IP Checker</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      width: 368px;
+      margin: 0;
+      background: #030604;
+      color: #b6f4ca;
+      font:
+        13px/1.5 "Cascadia Code",
+        Consolas,
+        monospace;
+      padding: 18px;
+      --green: #39ff80;
+    }
+    header,
+    section,
+    dl div {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    header {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--green);
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    button {
+      font: inherit;
+      background: #07140b;
+      border: 1px solid #267548;
+      color: var(--green);
+      padding: 7px 9px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    button {
+      margin-left: auto;
+    }
+    button:hover {
+      border-color: var(--green);
+    }
+    button:disabled {
+      opacity: 0.45;
+    }
+    section {
+      padding: 14px;
+      border: 1px solid #29683e;
+      background: repeating-linear-gradient(#071b0e 0 2px, #091f10 2px 4px);
+      border-radius: 6px;
+    }
+    small,
+    label {
+      color: var(--green);
+      letter-spacing: 1.5px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    strong {
+      display: block;
+      font-size: 18px;
+      color: #deffe6;
+      text-shadow: 0 0 10px #31fc7166;
+      overflow-wrap: anywhere;
+    }
+    dl div {
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed #174227;
+    }
+    dt,
+    footer,
+    p {
+      color: #87b597;
+    }
+    dd {
+      margin: 0;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+    footer,
+    p {
+      font-size: 11px;
+      margin: 10px 0 0;
+    }
+    #error {
+      color: #ffc780;
+    }
+    #ipFlag {
+      font-size: 30px;
+      line-height: 1;
+      margin-right: 2px;
+    }
+  </style>
+  <script defer src="popup.js"></script>
+  <header>
+    <img src="48.png" width="32" alt="" />IP Checker<button id="refresh">
+      Refresh
+    </button>
+  </header>
+  <main aria-live="polite">
+    <section>
+      <span id="ipFlag" hidden></span>
+      <div><small>// PUBLIC IP</small><strong id="ip">Checking…</strong></div>
+      <button id="copy" hidden>Copy</button>
+    </section>
+    <p id="error" hidden></p>
+    <dl hidden>
+      <div>
+        <dt>City</dt>
+        <dd id="city"></dd>
+      </div>
+      <div>
+        <dt>Region</dt>
+        <dd id="region"></dd>
+      </div>
+      <div>
+        <dt>Country</dt>
+        <dd id="country"></dd>
+      </div>
+      <div>
+        <dt>Provider</dt>
+        <dd id="isp"></dd>
+      </div>
+      <div>
+        <dt>IP zone</dt>
+        <dd id="zone"></dd>
+      </div>
+    </dl>
+  </main>
+</html>

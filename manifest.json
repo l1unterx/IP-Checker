@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "IP Checker",
+  "version": "2.1.0",
+  "description": "Check your public IP and location.",
+  "icons": { "16": "16.png", "48": "48.png", "128": "128.png" },
+  "action": {
+    "default_title": "Check my IP location",
+    "default_popup": "popup.html"
+  },
+  "host_permissions": ["https://ipwho.is/*"]
+}
